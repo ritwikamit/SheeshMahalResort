@@ -39,7 +39,7 @@ export async function POST(req: Request) {
       },
     });
   } catch (err: any) {
-    const fallback = generateProceduralReview('hindi');
+    const fallback = generateProceduralReview(body?.language === 'english' ? 'english' : 'hindi');
     return new Response(JSON.stringify({ review: fallback, isFallback: true }), {
       status: 200,
       headers: { 'Content-Type': 'application/json' },

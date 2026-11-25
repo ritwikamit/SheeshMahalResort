@@ -260,7 +260,7 @@ function getProceduralFallback(language: 'hindi' | 'english'): string {
       return `${pick(reactions)} ${pick(middles)}.. ${pick(closings)}`.toLowerCase();
     }
   } else {
-    // English variations
+    // English variations: strictly 100% natural conversational English
     if (roll < 0.35) {
       const lazyReviews = [
         "attended wedding here last night.. food was very tasty speacially starters. 5 star",
@@ -268,12 +268,13 @@ function getProceduralFallback(language: 'hindi' | 'english'): string {
         "food was so tasty and lawn is massive.. best wedding resort in patna",
         "location easy to find opp st xavier and staff was very halpful.. 5 stars",
         "best resort in patna for weddings.. 10/10 experiance",
-        "grand lawn and royal decor.. loved the whole evening",
-        "champaran mutton and jalebi rabri was super delishus.. 5/5",
+        "grand lawn and royal decor.. loved the whole evening at sheesh mahal",
+        "banquet food and live counter desserts was super delishus.. 5/5",
         "valet parking was smooth and AC ballroom is huge.. recommended",
         "great wedding venue in patna.. royal vibe and polite staff",
         "attended cousin reception here, awesome food and ambience",
-        "palace vibe and great hospitality.. highly recommended"
+        "palace vibe and great hospitality.. highly recommended to all",
+        "spacious starlit lawn and great seating arrangement.. 5 stars"
       ];
       return pick(lazyReviews).toLowerCase();
     }
@@ -282,22 +283,23 @@ function getProceduralFallback(language: 'hindi' | 'english'): string {
       const detailedOpeners = [
         "attended a royal wedding ceremony opposite st xavier college gate last weekend.",
         "hosted our family marriage reception on ashiana digha road recently.",
-        "was at cousin's grand wedding celebration opp st xavier gate."
+        "was at my cousin's grand wedding celebration opp st xavier gate.",
+        "celebrated a family wedding reception at this beautiful resort."
       ];
       const detailedLawn = [
         "the 45000 sq ft starlit lawn at sheesh mahal was looking breathtaking with royal palace lighting.",
         "centrally air conditioned ballroom was huge and easily accommodated all guests comfortably.",
-        "stage floral decor and mandap setup looked straight out of a royal fort."
+        "stage floral decor and mandap setup looked straight out of a royal palace."
       ];
       const detailedFood = [
-        "food quality was outstanding speacially the champaran mutton and live chaat counters, separate veg kitchen was a big plus.",
-        "awadhi dum biryani and hot rabri jalebi was a huge crowd favorite, everything was super fresh.",
-        "catering hospitality was top tier with authentic desi ghee flavors in all dishes."
+        "food quality was outstanding speacially the mutton starters and live chaat counters, separate pure veg kitchen was a big plus.",
+        "dum biryani and hot crispy desserts was a huge crowd favorite, everything was super fresh.",
+        "catering hospitality was top tier with authentic rich flavors in all dishes."
       ];
       const detailedService = [
         "valet parking was seamless despite the large crowd and staff was very halpful.",
         "management was attentive to every small detail throughout the evening.",
-        "hospitality team took care of all guests with prompt service."
+        "hospitality team took care of all guests with prompt courteous service."
       ];
       const detailedClosing = [
         "hands down the best resort in patna for royal weddings.. 5 stars!",
@@ -311,39 +313,43 @@ function getProceduralFallback(language: 'hindi' | 'english'): string {
     if (angle === 0) {
       // Food-first
       const foods = [
-        "food was delicious speacially champaran handi meat and live chaats..",
-        "awadhi biryani and hot crispy jalebis were crowd favorites..",
-        "super hygiene with separate pure veg kitchen line was impressive..",
-        "starters and desserts both tasted authentic and fresh.."
+        "food was delicious speacially the handi mutton and live counters..",
+        "dum biryani and hot desserts were absolute crowd favorites..",
+        "super hygiene with separate pure veg kitchen line was very impressive..",
+        "starters and desserts both tasted authentic and fresh..",
+        "catering was 10/10 speacially the live chaat and hot sweets.."
       ];
       const middles = [
         "attended wedding at sheesh mahal resort last night",
         "lawn decor was so beutiful and stage setup was straight out of a palace",
-        "open lawn area was massive with stunning lighting"
+        "open lawn area was massive with stunning lighting and great photo spots",
+        "venue looked royal and staff was extremely courteous"
       ];
       const closings = [
         "best resort in patna for weddings.. highly recomended!",
         "overall a wonderful 5 star experiance.. 10/10",
-        "definitely the top luxury wedding resort in patna"
+        "definitely the top luxury wedding resort in patna",
+        "all our guests loved it.. 5 stars!"
       ];
       return `${pick(foods)} ${pick(middles)}.. ${pick(closings)}`.toLowerCase();
     } else if (angle === 1) {
       // Lawn-first
       const lawns = [
         "huge open lawn and fairy lighting looked stunning for family photos..",
-        "stage floral decor and mandap setup looked straight out of a palace..",
+        "stage floral decor and wedding setup looked straight out of a palace..",
         "centrally air conditioned ballroom was clean and comfortable..",
         "grand baraat lawn entrance was pure royalty.."
       ];
       const middles = [
-        "was at sheesh mahal for cousin's marriage celebration",
-        "food was so tasty speacially paneer tikka and mutton",
-        "valet parking was effortless and staff was halpful"
+        "was at sheesh mahal for my cousin's marriage celebration",
+        "food was so tasty speacially paneer tikka and mutton dishes",
+        "valet parking was effortless and staff was halpful throughout",
+        "ambience was majestic and catering service was super prompt"
       ];
       const closings = [
         "best wedding venue in patna.. 5 stars!",
         "all our family guests were super happy.. loved it",
-        "highly recomended to everyone in patna"
+        "highly recomended to everyone in patna for celebrations"
       ];
       return `${pick(lawns)} ${pick(middles)}.. ${pick(closings)}`.toLowerCase();
     } else if (angle === 2) {
@@ -351,17 +357,19 @@ function getProceduralFallback(language: 'hindi' | 'english'): string {
       const parkings = [
         "location right opp st xavier was super convenient to reach..",
         "valet parking was smooth despite heavy wedding crowd..",
-        "ashiana digha road location made arrival hassle free.."
+        "ashiana digha road location made arrival hassle free..",
+        "parking management was quick and staff was very polite.."
       ];
       const middles = [
         "attended reception at sheesh mahal resort",
         "lawn decor and stage lighting was gorgeous",
-        "catering service was top notch with authentic taste"
+        "catering service was top notch with authentic taste",
+        "grand AC ballroom easily managed the big gathering"
       ];
       const closings = [
         "hands down the best resort in patna for weddings",
         "great experiance.. 5 star rating!",
-        "perfect venue for royal celebrations"
+        "perfect venue for royal celebrations in patna"
       ];
       return `${pick(parkings)} ${pick(middles)}.. ${pick(closings)}`.toLowerCase();
     } else {
@@ -374,13 +382,14 @@ function getProceduralFallback(language: 'hindi' | 'english'): string {
       ];
       const middles = [
         "lawn decor was so beutiful and food was top notch",
-        "champaran mutton and live chaat counters was delicious",
-        "AC ballroom easily accommodated everyone and staff was halpful"
+        "mutton dishes and live food counters were delicious",
+        "AC ballroom easily accommodated everyone and staff was halpful",
+        "palace architecture and lighting looked magical at night"
       ];
       const closings = [
         "sheesh mahal is definitely the best resort in patna",
         "truly a 5 star royal experiance.. highly recomended!",
-        "10/10 service throughout the evening"
+        "10/10 service throughout the evening.. loved it"
       ];
       return `${pick(events)} ${pick(middles)}.. ${pick(closings)}`.toLowerCase();
     }

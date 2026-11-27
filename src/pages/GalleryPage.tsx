@@ -25,33 +25,33 @@ interface GalleryVideoItem {
 
 const GALLERY_VIDEOS: GalleryVideoItem[] = [
   {
-    id: 'gal-drone-1',
-    type: 'landscape',
-    title: 'Aerial Resort Architecture',
-    oneLineDetail: 'Full drone tour of illuminated starlit lawns and palatial ballrooms',
-    videoSrc: '/videos/reels_optimized/drone-full-view.mp4',
-    posterSrc: '/images/reels_posters/drone-full-view.webp',
-    instagramUrl: 'https://www.instagram.com/reel/DfJPDf3SXI5/',
-    aspectClass: 'aspect-video'
-  },
-  {
     id: 'gal-land-1',
     type: 'landscape',
-    title: 'Imperial Entrance & Grand Baraat',
-    oneLineDetail: 'Royal arrival corridor with brass lamps and celebration fireworks',
-    videoSrc: '/videos/reels_optimized/landscape-1.mp4',
-    posterSrc: '/images/reels_posters/landscape-1.webp',
-    instagramUrl: 'https://www.instagram.com/reel/DbiRkw1JZzT/',
+    title: 'Palatial Architecture & Grand Baraat',
+    oneLineDetail: 'Full celebration view of illuminated starlit lawns and palatial ballrooms',
+    videoSrc: '/videos/reels/DgH2vPXyDOf.mp4',
+    posterSrc: '/images/reels_posters/DgH2vPXyDOf.webp',
+    instagramUrl: 'https://www.instagram.com/reel/DgH2vPXyDOf/',
     aspectClass: 'aspect-video'
   },
   {
     id: 'gal-land-2',
     type: 'landscape',
-    title: 'Sacred Mandap Nuptials',
+    title: 'Sacred Mandap & Starlit Nuptials',
     oneLineDetail: 'Floral Vedic mandap set up for eternal Saat Phere rituals',
-    videoSrc: '/videos/reels_optimized/landscape-2.mp4',
-    posterSrc: '/images/reels_posters/landscape-2.webp',
-    instagramUrl: 'https://www.instagram.com/reel/DfRIHHKyZ90/',
+    videoSrc: '/videos/reels/DfmuTP1Sdid.mp4',
+    posterSrc: '/images/reels_posters/DfmuTP1Sdid.webp',
+    instagramUrl: 'https://www.instagram.com/reel/DfmuTP1Sdid/',
+    aspectClass: 'aspect-video'
+  },
+  {
+    id: 'gal-land-3',
+    type: 'landscape',
+    title: 'Grand Ballroom & Gala Reception',
+    oneLineDetail: 'Air-conditioned royal banquet hall with live culinary feast',
+    videoSrc: '/videos/reels/Df5R8otz45O.mp4',
+    posterSrc: '/images/reels_posters/Df5R8otz45O.webp',
+    instagramUrl: 'https://www.instagram.com/reel/Df5R8otz45O/',
     aspectClass: 'aspect-video'
   },
   {
@@ -59,19 +59,29 @@ const GALLERY_VIDEOS: GalleryVideoItem[] = [
     type: 'portrait',
     title: 'Bridal Grand Entry & Varmala',
     oneLineDetail: 'Emotional bridal arrival with royal floral chadar and sparklers',
-    videoSrc: '/videos/reels_optimized/portrait-1.mp4',
-    posterSrc: '/images/reels_posters/portrait-1.webp',
+    videoSrc: '/videos/reels/DfZrZWJyGA-.mp4',
+    posterSrc: '/images/reels_posters/DfZrZWJyGA-.webp',
     instagramUrl: 'https://www.instagram.com/reel/DfZrZWJyGA-/',
     aspectClass: 'aspect-[9/16]'
   },
   {
     id: 'gal-port-2',
     type: 'portrait',
+    title: 'Royal Wedding Highlights',
+    oneLineDetail: 'Unforgettable celebration moments on sprawling front lawns',
+    videoSrc: '/videos/reels/De_LSTMzxFT.mp4',
+    posterSrc: '/images/reels_posters/De_LSTMzxFT.webp',
+    instagramUrl: 'https://www.instagram.com/reel/De_LSTMzxFT/',
+    aspectClass: 'aspect-[9/16]'
+  },
+  {
+    id: 'gal-port-3',
+    type: 'portrait',
     title: 'Baraat Symphony & Dhol',
-    oneLineDetail: 'Lively celebration moments on expansive outdoor lawns',
-    videoSrc: '/videos/reels_optimized/portrait-2.mp4',
-    posterSrc: '/images/reels_posters/portrait-2.webp',
-    instagramUrl: 'https://www.instagram.com/reel/DfX8DXBz4tg/',
+    oneLineDetail: 'Lively celebration moments under starlit skies',
+    videoSrc: '/videos/reels/DgFf1CDzJFC.mp4',
+    posterSrc: '/images/reels_posters/DgFf1CDzJFC.webp',
+    instagramUrl: 'https://www.instagram.com/reel/DgFf1CDzJFC/',
     aspectClass: 'aspect-[9/16]'
   }
 ];

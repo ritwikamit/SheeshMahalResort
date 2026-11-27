@@ -230,12 +230,12 @@ export const ReelShowcase: React.FC<ReelShowcaseProps> = ({ onOpenInquiry }) => 
                       muted={isMuted}
                       playsInline
                       preload="none"
-                      poster="/images/reels_posters/drone-full-view.webp"
+                      poster="/images/reels_posters/DgMq5EPToFe.webp"
                       onPlay={() => setIsPlaying(true)}
                       onPause={() => setIsPlaying(false)}
                       className="w-full h-full object-cover object-center"
                     >
-                      <source src="/videos/reels_optimized/drone-full-view.mp4" type="video/mp4" />
+                      <source src="/videos/reels/DgMq5EPToFe.mp4" type="video/mp4" />
                     </video>
 
                     {/* Gradient overlays */}
@@ -245,7 +245,7 @@ export const ReelShowcase: React.FC<ReelShowcaseProps> = ({ onOpenInquiry }) => 
                     <div className="absolute top-0 left-0 right-0 p-3 sm:p-4 flex items-center justify-between gap-2 z-20 pointer-events-auto">
                       <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/20 text-white text-[9px] font-black tracking-wider uppercase">
                         <span className="w-1.5 h-1.5 rounded-full bg-[#E88A1A] animate-pulse shrink-0" />
-                        <span>SHEESH MAHAL DRONE VIEW</span>
+                        <span>SHEESH MAHAL CELEBRATIONS</span>
                       </div>
 
                       <button

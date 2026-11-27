@@ -33,7 +33,7 @@ export const SEO_ROUTES: Record<PageRoute, RouteSEO> = {
       "Royal wedding venue on Ashiana–Digha Road opposite St. Xavier's College, Patna. 45,000+ sq. ft. starlit lawns, AC Sheesh ballroom, valet parking & catering.",
     breadcrumbName: 'Home',
     robots: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
-    heroImage: `${SITE_URL}/images/hero-reel-poster.webp`,
+    heroImage: `${SITE_URL}/images/reels_posters/DgMrZjGzn_o.webp`,
   },
   venues: {
     route: 'venues',

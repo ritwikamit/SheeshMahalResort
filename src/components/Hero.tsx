@@ -1,6 +1,8 @@
 import React, { useRef, useEffect, useState } from 'react';
-import { ArrowRight, MapPin, Volume2, VolumeX } from 'lucide-react';
+import { ArrowRight, MapPin } from 'lucide-react';
 import { WeddingDeskCircleBadge } from './WeddingDeskCircleBadge.tsx';
+import { WhatsAppIcon } from './WhatsAppIcon.tsx';
+import { RESORT_CONTACT } from '../data/resortData.ts';
 
 interface HeroProps {
   onExploreClick: () => void;
@@ -9,96 +11,77 @@ interface HeroProps {
 
 export const Hero: React.FC<HeroProps> = ({ onExploreClick, onOpenInquiry }) => {
   const heroSectionRef = useRef<HTMLElement>(null);
-  const cardVideoRef = useRef<HTMLVideoElement>(null);
   const bgVideoRef = useRef<HTMLVideoElement>(null);
-  const [isCardMuted, setIsCardMuted] = useState(true);
   const [loadDeferredVideo, setLoadDeferredVideo] = useState(false);
 
-  // Defer video network payload until after initial LCP paint
+  const [enquiry, setEnquiry] = useState({
+    name: '',
+    phone: '',
+    eventDate: '2026-12-10',
+    guestCount: '500 - 800 Guests',
+    eventType: 'Grand Royal Wedding & Reception',
+  });
+
+  // Defer video payload until after initial LCP paint
   useEffect(() => {
-    const startVideos = () => setLoadDeferredVideo(true);
+    const startVideo = () => setLoadDeferredVideo(true);
     if ('requestIdleCallback' in window) {
-      const id = (window as any).requestIdleCallback(startVideos, { timeout: 1500 });
+      const id = (window as any).requestIdleCallback(startVideo, { timeout: 1200 });
       return () => (window as any).cancelIdleCallback(id);
     }
-    const timer = setTimeout(startVideos, 1200);
+    const timer = setTimeout(startVideo, 800);
     return () => clearTimeout(timer);
   }, []);
 
-  // Synchronized playback & IntersectionObserver: play only when in viewport to save data & CPU
+  // Play background video only when hero section is in viewport
   useEffect(() => {
     if (!loadDeferredVideo) return;
     const bg = bgVideoRef.current;
-    const card = cardVideoRef.current;
+    if (!bg) return;
 
-    const playSafe = (vid: HTMLVideoElement | null) => {
-      if (!vid) return;
-      vid.playsInline = true;
-      if (vid.paused) {
-        vid.play().catch(() => {});
-      }
+    const playSafe = () => {
+      bg.playsInline = true;
+      if (bg.paused) bg.play().catch(() => {});
+    };
+    const pauseSafe = () => {
+      if (!bg.paused) bg.pause();
     };
 
-    const pauseSafe = (vid: HTMLVideoElement | null) => {
-      if (!vid) return;
-      if (!vid.paused) {
-        vid.pause();
-      }
-    };
-
-    // Viewport observer: only play when hero is in view
-    let observer: IntersectionObserver | null = null;
     if (heroSectionRef.current && 'IntersectionObserver' in window) {
-      observer = new IntersectionObserver(
+      const observer = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              playSafe(bg);
-              playSafe(card);
-            } else {
-              pauseSafe(bg);
-              pauseSafe(card);
-            }
+            if (entry.isIntersecting) playSafe();
+            else pauseSafe();
           });
         },
         { threshold: 0.1 }
       );
       observer.observe(heroSectionRef.current);
-    } else {
-      playSafe(bg);
-      playSafe(card);
+      return () => observer.disconnect();
     }
-
-    // Global audio sync: when any other video un-mutes, mute this hero card video
-    const handleGlobalUnmute = (e: Event) => {
-      const customEvt = e as CustomEvent<{ id: string }>;
-      if (customEvt.detail?.id !== 'hero-card-video') {
-        if (card) card.muted = true;
-        setIsCardMuted(true);
-      }
-    };
-    window.addEventListener('resort-video-unmuted', handleGlobalUnmute);
-
-    return () => {
-      if (observer) observer.disconnect();
-      window.removeEventListener('resort-video-unmuted', handleGlobalUnmute);
-    };
+    playSafe();
   }, [loadDeferredVideo]);
 
-  const toggleCardAudio = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    const card = cardVideoRef.current;
-    if (!card) return;
+  const handleHeroWhatsAppSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const lines = [
+      '*WEDDING DATE ENQUIRY — SHEESH MAHAL RESORT*',
+      `• *Name:* ${enquiry.name.trim() || 'Guest'}`,
+      `• *Phone:* ${enquiry.phone.trim() || 'Not provided'}`,
+      `• *Event Date:* ${enquiry.eventDate}`,
+      `• *Event Type:* ${enquiry.eventType}`,
+      `• *Estimated Guests:* ${enquiry.guestCount}`,
+    ].join('\n');
 
-    const nextMuted = !isCardMuted;
-    card.muted = nextMuted;
-    setIsCardMuted(nextMuted);
-
-    if (!nextMuted) {
-      window.dispatchEvent(
-        new CustomEvent('resort-video-unmuted', { detail: { id: 'hero-card-video' } })
-      );
-      if (card.paused) card.play().catch(() => {});
+    const url = `https://wa.me/${RESORT_CONTACT.whatsappNumber}?text=${encodeURIComponent(lines)}`;
+    try {
+      const win = window.open(url, '_blank', 'noopener,noreferrer');
+      if (!win || win.closed || typeof win.closed === 'undefined') {
+        window.location.href = url;
+      }
+    } catch {
+      window.location.href = url;
     }
   };
 
@@ -107,16 +90,16 @@ export const Hero: React.FC<HeroProps> = ({ onExploreClick, onOpenInquiry }) => 
       <section
         ref={heroSectionRef}
         id="top"
-        className="relative min-h-[100dvh] lg:h-[100dvh] w-full pt-[78px] sm:pt-[84px] lg:pt-[88px] pb-4 bg-transparent text-white flex flex-col justify-center overflow-hidden border-b border-[#26532B]/20"
+        className="relative min-h-[100dvh] lg:min-h-[100dvh] w-full pt-[84px] sm:pt-[92px] pb-8 bg-transparent text-white flex flex-col justify-center overflow-hidden border-b border-[#26532B]/20"
       >
-        {/* Background Full-Bleed Poster + Deferred Video with dark faded ambient veil */}
+        {/* Background Full-Bleed Poster + Deferred Instagram Reel Video */}
         <div className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none z-0">
           <img
-            src="/images/hero-poster.webp"
-            alt="Sheesh Mahal Resort Patna wedding venue courtyard"
+            src="/images/reels_posters/DgMrZjGzn_o.webp"
+            alt="Sheesh Mahal Resort Patna wedding venue showcase"
             width={1920}
             height={1080}
-            decoding="async"
+            fetchPriority="high"
             className="w-full h-full object-cover object-center"
           />
           {loadDeferredVideo && (
@@ -126,23 +109,20 @@ export const Hero: React.FC<HeroProps> = ({ onExploreClick, onOpenInquiry }) => 
               muted
               playsInline
               preload="none"
-              poster="/images/hero-poster.webp"
-              className="hidden md:block absolute inset-0 w-full h-full object-cover object-center"
+              poster="/images/reels_posters/DgMrZjGzn_o.webp"
+              className="absolute inset-0 w-full h-full object-cover object-center"
             >
-              <source src="/videos/GeminiHero.mp4" type="video/mp4" />
+              <source src="/videos/reels/DgMrZjGzn_o.mp4" type="video/mp4" />
             </video>
           )}
           <div className="absolute inset-0 bg-black/60 pointer-events-none" />
         </div>
 
-        {/* Main Hero Content - sized to fit PC viewport cleanly without forced overflow */}
+        {/* Main Hero Content */}
         <div className="max-w-[1600px] w-full mx-auto px-4 sm:px-6 lg:px-12 pt-2 sm:pt-4 pb-2 sm:pb-4 relative z-10 my-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
-            
-            {/* Left Column: Streamlined, high-intent, emotional storytelling */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+            {/* Left Column: High-intent storytelling */}
             <div className="lg:col-span-6 flex flex-col justify-center relative z-20">
-              
-              {/* Flourish */}
               <div className="mb-1.5 flex items-center gap-2 sm:gap-3">
                 <span className="font-cursive text-base sm:text-xl lg:text-2xl text-[#E88A1A] drop-shadow-md">
                   Where Sacred Vows Meet Royal Grandeur
@@ -150,24 +130,19 @@ export const Hero: React.FC<HeroProps> = ({ onExploreClick, onOpenInquiry }) => 
                 <span className="w-6 sm:w-8 h-[1px] bg-[#E88A1A]/60"></span>
               </div>
 
-              {/* Headline */}
-              <h1 className="text-[clamp(2.4rem,5.5vw,5.5rem)] font-black tracking-tight leading-[0.9] uppercase text-white mb-3 select-none drop-shadow-[0_4px_16px_rgba(0,0,0,0.9)]">
+              <h1 className="text-[clamp(2.3rem,5.3vw,5.2rem)] font-black tracking-tight leading-[0.9] uppercase text-white mb-3 select-none drop-shadow-[0_4px_16px_rgba(0,0,0,0.9)]">
                 ROYAL
-                <span className="block font-cursive text-[2.6rem] sm:text-5xl lg:text-7xl text-[#E88A1A] capitalize tracking-normal font-normal leading-[0.85] my-0.5 drop-shadow-[0_4px_16px_rgba(0,0,0,0.95)]">
+                <span className="block font-cursive text-[2.5rem] sm:text-5xl lg:text-7xl text-[#E88A1A] capitalize tracking-normal font-normal leading-[0.85] my-0.5 drop-shadow-[0_4px_16px_rgba(0,0,0,0.95)]">
                   weddings
                 </span>
-                <span className="text-white">
-                  SANCTUARY
-                </span>
+                <span className="text-white">SANCTUARY</span>
               </h1>
 
-              {/* Location verified marker */}
               <div className="flex items-center gap-2 text-[11px] sm:text-xs font-semibold text-white/90 mb-4 drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]">
                 <MapPin size={14} className="text-[#E88A1A] shrink-0" />
                 <span>Opposite St. Xavier's College Gate, Ashiana–Digha Road, Patna • 100 to 2,000 Guests</span>
               </div>
 
-              {/* Primary Clay CTAs & Pricing Assurance */}
               <div className="flex flex-wrap items-center gap-3">
                 <button
                   type="button"
@@ -182,15 +157,14 @@ export const Hero: React.FC<HeroProps> = ({ onExploreClick, onOpenInquiry }) => 
                   onClick={onOpenInquiry}
                   className="px-5 py-2.5 sm:px-6 sm:py-3 bg-black/60 hover:bg-black/80 backdrop-blur-md border border-white/30 text-white text-xs sm:text-sm font-black tracking-wider uppercase rounded-xl transition-all cursor-pointer shadow-md"
                 >
-                  <span>CHECK DATES</span>
+                  <span>FULL BOOKING FORM</span>
                 </button>
               </div>
               <p className="text-[11px] text-white/80 mt-2.5 font-medium flex items-center gap-1.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#E88A1A]" />
-                <span>Affordable starting packages • Transparent estimates with zero hidden fees</span>
+                <span>Transparent starting packages • Instant WhatsApp date estimates</span>
               </p>
 
-              {/* Trust Pill & All Faiths Badge - Placed at bottom of Hero */}
               <div className="mt-4 sm:mt-6 flex flex-wrap items-center gap-2">
                 <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/65 backdrop-blur-md border border-[#E88A1A]/50 text-[#FAF6EE] text-[11px] sm:text-xs font-bold shadow-md">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#E88A1A] animate-pulse" />
@@ -202,76 +176,118 @@ export const Hero: React.FC<HeroProps> = ({ onExploreClick, onOpenInquiry }) => 
                   ALL FAITHS WELCOME
                 </span>
               </div>
-
             </div>
 
-            {/* Right Column: Hero Video Card with clean audio toggle and accurate sizing */}
-            <div className="lg:col-span-6 relative mt-4 lg:mt-0 z-10 flex flex-col items-center">
-              <div className="relative w-full max-w-lg lg:max-w-none rounded-[20px] sm:rounded-[24px] overflow-hidden shadow-[0_25px_60px_-15px_rgba(0,0,0,0.7)] border-2 border-white/40 group bg-black/60 backdrop-blur-sm">
-                <div className="relative aspect-video w-full overflow-hidden bg-black">
-                  <img
-                    src="/images/hero-reel-poster.webp"
-                    alt="Sheesh Mahal Resort Patna grand wedding celebration and starlit lawn"
-                    width={1280}
-                    height={720}
-                    fetchPriority="high"
-                    className="w-full h-full object-cover object-center"
-                  />
-                  {loadDeferredVideo && (
-                    <video
-                      ref={cardVideoRef}
-                      loop
-                      muted={isCardMuted}
-                      playsInline
-                      preload="none"
-                      poster="/images/hero-reel-poster.webp"
-                      className="absolute inset-0 w-full h-full object-cover object-center"
-                    >
-                      <source src="/videos/hero-reel.mp4" type="video/mp4" />
-                    </video>
-                  )}
-
-                  {/* Subtle vignette gradient overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-black/30 pointer-events-none" />
-
-                  {/* Top audio toggle button */}
-                  <div className="absolute top-3 right-3 z-20 pointer-events-auto">
-                    <button
-                      type="button"
-                      onClick={toggleCardAudio}
-                      aria-label={isCardMuted ? 'AUDIO OFF - unmute hero video' : 'AUDIO ON - mute hero video'}
-                      className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider transition-all duration-200 cursor-pointer shadow-xl backdrop-blur-md ${
-                        isCardMuted
-                          ? 'bg-black/70 text-white hover:bg-black/90 border border-white/30'
-                          : 'bg-[#E88A1A] text-[#1D261E] border border-[#E88A1A]'
-                      }`}
-                    >
-                      {isCardMuted ? <VolumeX size={12} /> : <Volume2 size={12} className="animate-pulse" />}
-                      <span>{isCardMuted ? 'AUDIO OFF' : 'AUDIO ON'}</span>
-                    </button>
+            {/* Right Column: Transparent Glassmorphic WhatsApp Enquiry Dialog Box */}
+            <div className="lg:col-span-6 relative mt-2 lg:mt-0 z-10 flex flex-col items-center">
+              <div className="relative w-full max-w-lg rounded-[20px] sm:rounded-[24px] p-5 sm:p-7 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.7)] border border-white/30 bg-black/45 backdrop-blur-md">
+                <div className="flex items-center justify-between gap-2 mb-4 pb-3 border-b border-white/15">
+                  <div>
+                    <p className="font-cursive text-xl sm:text-2xl text-[#E88A1A] leading-none">
+                      Check Auspicious Dates
+                    </p>
+                    <h2 className="text-sm sm:text-base font-black uppercase tracking-wider text-white mt-1">
+                      INSTANT WHATSAPP ENQUIRY
+                    </h2>
                   </div>
-
-                  {/* Discreet caption tag inside bottom */}
-                  <div className="absolute bottom-3 sm:bottom-4 left-3 sm:left-5 right-3 sm:right-5 flex items-center justify-between text-white z-20 pointer-events-none drop-shadow-md">
-                    <div>
-                      <p className="font-cursive text-sm sm:text-xl text-[#E88A1A] tracking-wide">
-                        Sheesh Mahal Grand Celebration
-                      </p>
-                      <p className="text-[10px] sm:text-xs font-bold tracking-tight uppercase">
-                        BARAAT LAWN & PALATIAL BALLROOM
-                      </p>
-                    </div>
-                    <div className="text-right">
-                      <span className="text-[9px] sm:text-[10px] tracking-wider uppercase font-bold text-white bg-black/75 px-2.5 py-1 rounded-md border border-white/10">
-                        UP TO 2,000 GUESTS
-                      </span>
-                    </div>
-                  </div>
+                  <span className="text-[10px] font-black uppercase tracking-wider bg-[#25D366]/20 text-[#25D366] border border-[#25D366]/40 px-2.5 py-1 rounded-full shrink-0">
+                    24/7 DESK
+                  </span>
                 </div>
+
+                <form onSubmit={handleHeroWhatsAppSubmit} className="space-y-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                      <label htmlFor="hero-name" className="block text-[10px] font-black uppercase tracking-wider text-white/85 mb-1">
+                        Your Name *
+                      </label>
+                      <input
+                        id="hero-name"
+                        type="text"
+                        required
+                        value={enquiry.name}
+                        onChange={(e) => setEnquiry({ ...enquiry, name: e.target.value })}
+                        placeholder="e.g. Amit Kumar"
+                        className="w-full min-h-[42px] px-3 py-2 rounded-xl bg-white/15 border border-white/25 text-white placeholder:text-white/55 text-xs sm:text-sm focus:outline-none focus:border-[#E88A1A]"
+                      />
+                    </div>
+                    <div>
+                      <label htmlFor="hero-phone" className="block text-[10px] font-black uppercase tracking-wider text-white/85 mb-1">
+                        WhatsApp / Phone *
+                      </label>
+                      <input
+                        id="hero-phone"
+                        type="tel"
+                        required
+                        value={enquiry.phone}
+                        onChange={(e) => setEnquiry({ ...enquiry, phone: e.target.value })}
+                        placeholder="+91 98XXXXXXXX"
+                        className="w-full min-h-[42px] px-3 py-2 rounded-xl bg-white/15 border border-white/25 text-white placeholder:text-white/55 text-xs sm:text-sm focus:outline-none focus:border-[#E88A1A]"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                      <label htmlFor="hero-date" className="block text-[10px] font-black uppercase tracking-wider text-white/85 mb-1">
+                        Preferred Date *
+                      </label>
+                      <input
+                        id="hero-date"
+                        type="date"
+                        required
+                        value={enquiry.eventDate}
+                        onChange={(e) => setEnquiry({ ...enquiry, eventDate: e.target.value })}
+                        className="w-full min-h-[42px] px-3 py-2 rounded-xl bg-white/15 border border-white/25 text-white text-xs sm:text-sm focus:outline-none focus:border-[#E88A1A] [color-scheme:dark]"
+                      />
+                    </div>
+                    <div>
+                      <label htmlFor="hero-guests" className="block text-[10px] font-black uppercase tracking-wider text-white/85 mb-1">
+                        Estimated Guests
+                      </label>
+                      <select
+                        id="hero-guests"
+                        value={enquiry.guestCount}
+                        onChange={(e) => setEnquiry({ ...enquiry, guestCount: e.target.value })}
+                        className="w-full min-h-[42px] px-3 py-2 rounded-xl bg-[#1D261E]/85 border border-white/25 text-white text-xs sm:text-sm focus:outline-none focus:border-[#E88A1A]"
+                      >
+                        <option value="200 - 500 Guests">200 – 500 Guests</option>
+                        <option value="500 - 800 Guests">500 – 800 Guests</option>
+                        <option value="800 - 1,200 Guests">800 – 1,200 Guests</option>
+                        <option value="1,200 - 2,000+ Guests">1,200 – 2,000+ Guests</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label htmlFor="hero-event" className="block text-[10px] font-black uppercase tracking-wider text-white/85 mb-1">
+                      Celebration Type
+                    </label>
+                    <select
+                      id="hero-event"
+                      value={enquiry.eventType}
+                      onChange={(e) => setEnquiry({ ...enquiry, eventType: e.target.value })}
+                      className="w-full min-h-[42px] px-3 py-2 rounded-xl bg-[#1D261E]/85 border border-white/25 text-white text-xs sm:text-sm focus:outline-none focus:border-[#E88A1A]"
+                    >
+                      <option value="Grand Royal Wedding & Reception">Grand Royal Wedding &amp; Reception</option>
+                      <option value="Engagement / Ring Ceremony">Engagement / Ring Ceremony</option>
+                      <option value="Haldi / Mehndi / Sangeet">Haldi / Mehndi / Sangeet</option>
+                      <option value="Shahi Reception Banquet">Shahi Reception Banquet</option>
+                    </select>
+                  </div>
+
+                  <button
+                    type="submit"
+                    className="w-full min-h-[46px] clay-btn-gold py-3 px-4 text-xs sm:text-sm font-black tracking-widest uppercase text-[#1D261E] flex items-center justify-center gap-2 cursor-pointer shadow-lg hover:scale-[1.01] transition-transform mt-1"
+                  >
+                    <WhatsAppIcon className="w-4 h-4 fill-current text-[#1D261E]" />
+                    <span>SEND ENQUIRY ON WHATSAPP</span>
+                  </button>
+                </form>
               </div>
 
-              {/* Badge anchored below video */}
-              <div className="hidden sm:block absolute -bottom-5 sm:-bottom-6 sm:left-4 z-30">
+              {/* Badge anchored below dialog on tablet/desktop */}
+              <div className="hidden sm:block absolute -bottom-6 left-2 xl:left-8 z-30">
                 <WeddingDeskCircleBadge
                   id="badge-section-1"
                   badgeNumber="24h"
@@ -282,14 +298,12 @@ export const Hero: React.FC<HeroProps> = ({ onExploreClick, onOpenInquiry }) => 
                   bounceDelay="0s"
                 />
               </div>
-
             </div>
-
           </div>
         </div>
       </section>
 
-      {/* Moving Marquee Ticker at the bottom edge of hero page (revealed on scroll) */}
+      {/* Moving Marquee Ticker at the bottom edge of hero page */}
       <div className="w-full clay-ticker-orange py-2.5 sm:py-3 relative z-20 text-white overflow-hidden select-none border-t border-b border-white/30">
         <div className="animate-marquee flex items-center gap-6 sm:gap-8 whitespace-nowrap text-[10px] sm:text-xs font-black tracking-[0.22em] uppercase text-white">
           <div className="flex items-center gap-8 sm:gap-12 shrink-0">

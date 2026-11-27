@@ -5,16 +5,20 @@ import { LuxuryVisual } from './LuxuryVisual.tsx';
 import { RevealUp } from './RevealUp.tsx';
 import { WeddingDeskCircleBadge } from './WeddingDeskCircleBadge.tsx';
 
+import { PageRoute } from './Navigation.tsx';
+
 interface PortfolioGridProps {
   onSelectCase: (venue: VenueSpace) => void;
   onOpenInquiry?: () => void;
   onOpenGallery?: () => void;
+  onNavigatePage?: (page: PageRoute) => void;
 }
 
 export const PortfolioGrid: React.FC<PortfolioGridProps> = ({
   onSelectCase,
   onOpenInquiry,
-  onOpenGallery
+  onOpenGallery,
+  onNavigatePage
 }) => {
   return (
     <section

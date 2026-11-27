@@ -4,12 +4,15 @@ import { RESORT_SERVICES, ResortService } from '../data/resortData.ts';
 import { RevealUp } from './RevealUp.tsx';
 import { WeddingDeskCircleBadge } from './WeddingDeskCircleBadge.tsx';
 
+import { PageRoute } from './Navigation.tsx';
+
 interface ServicesGridProps {
   onSelectService: (service: ResortService) => void;
   onOpenInquiry?: () => void;
+  onNavigatePage?: (page: PageRoute) => void;
 }
 
-export const ServicesGrid: React.FC<ServicesGridProps> = ({ onSelectService, onOpenInquiry }) => {
+export const ServicesGrid: React.FC<ServicesGridProps> = ({ onSelectService, onOpenInquiry, onNavigatePage }) => {
   const getIcon = (iconName: string) => {
     switch (iconName) {
       case 'utensils':

@@ -12,9 +12,22 @@ export const Hero: React.FC<HeroProps> = ({ onExploreClick, onOpenInquiry }) => 
   const cardVideoRef = useRef<HTMLVideoElement>(null);
   const bgVideoRef = useRef<HTMLVideoElement>(null);
   const [isCardMuted, setIsCardMuted] = useState(true);
+  const [loadDeferredVideo, setLoadDeferredVideo] = useState(false);
+
+  // Defer video network payload until after initial LCP paint
+  useEffect(() => {
+    const startVideos = () => setLoadDeferredVideo(true);
+    if ('requestIdleCallback' in window) {
+      const id = (window as any).requestIdleCallback(startVideos, { timeout: 1500 });
+      return () => (window as any).cancelIdleCallback(id);
+    }
+    const timer = setTimeout(startVideos, 1200);
+    return () => clearTimeout(timer);
+  }, []);
 
   // Synchronized playback & IntersectionObserver: play only when in viewport to save data & CPU
   useEffect(() => {
+    if (!loadDeferredVideo) return;
     const bg = bgVideoRef.current;
     const card = cardVideoRef.current;
 
@@ -70,7 +83,7 @@ export const Hero: React.FC<HeroProps> = ({ onExploreClick, onOpenInquiry }) => 
       if (observer) observer.disconnect();
       window.removeEventListener('resort-video-unmuted', handleGlobalUnmute);
     };
-  }, []);
+  }, [loadDeferredVideo]);
 
   const toggleCardAudio = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -96,20 +109,29 @@ export const Hero: React.FC<HeroProps> = ({ onExploreClick, onOpenInquiry }) => 
         id="top"
         className="relative min-h-[100dvh] lg:h-[100dvh] w-full pt-[78px] sm:pt-[84px] lg:pt-[88px] pb-4 bg-transparent text-white flex flex-col justify-center overflow-hidden border-b border-[#26532B]/20"
       >
-        {/* Background Full-Bleed Video with dark faded ambient veil */}
+        {/* Background Full-Bleed Poster + Deferred Video with dark faded ambient veil */}
         <div className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none z-0">
-          <video
-            ref={bgVideoRef}
-            autoPlay
-            loop
-            muted
-            playsInline
-            preload="auto"
-            poster="/images/hero-poster.webp"
+          <img
+            src="/images/hero-poster.webp"
+            alt="Sheesh Mahal Resort Patna wedding venue courtyard"
+            width={1920}
+            height={1080}
+            decoding="async"
             className="w-full h-full object-cover object-center"
-          >
-            <source src="/videos/GeminiHero.mp4" type="video/mp4" />
-          </video>
+          />
+          {loadDeferredVideo && (
+            <video
+              ref={bgVideoRef}
+              loop
+              muted
+              playsInline
+              preload="none"
+              poster="/images/hero-poster.webp"
+              className="hidden md:block absolute inset-0 w-full h-full object-cover object-center"
+            >
+              <source src="/videos/GeminiHero.mp4" type="video/mp4" />
+            </video>
+          )}
           <div className="absolute inset-0 bg-black/60 pointer-events-none" />
         </div>
 
@@ -123,7 +145,7 @@ export const Hero: React.FC<HeroProps> = ({ onExploreClick, onOpenInquiry }) => 
               {/* Flourish */}
               <div className="mb-1.5 flex items-center gap-2 sm:gap-3">
                 <span className="font-cursive text-base sm:text-xl lg:text-2xl text-[#E88A1A] drop-shadow-md">
-                  Best Resort in Patna • Where Sacred Vows Meet Royal Grandeur
+                  Where Sacred Vows Meet Royal Grandeur
                 </span>
                 <span className="w-6 sm:w-8 h-[1px] bg-[#E88A1A]/60"></span>
               </div>
@@ -142,7 +164,7 @@ export const Hero: React.FC<HeroProps> = ({ onExploreClick, onOpenInquiry }) => 
               {/* Location verified marker */}
               <div className="flex items-center gap-2 text-[11px] sm:text-xs font-semibold text-white/90 mb-4 drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]">
                 <MapPin size={14} className="text-[#E88A1A] shrink-0" />
-                <span>Best Resort in Patna • Opposite St. Xavier's College Gate, Ashiana–Digha Road • 100 to 2,000 Guests</span>
+                <span>Opposite St. Xavier's College Gate, Ashiana–Digha Road, Patna • 100 to 2,000 Guests</span>
               </div>
 
               {/* Primary Clay CTAs & Pricing Assurance */}
@@ -150,10 +172,10 @@ export const Hero: React.FC<HeroProps> = ({ onExploreClick, onOpenInquiry }) => 
                 <button
                   type="button"
                   onClick={onExploreClick}
-                  className="clay-btn-gold px-5 py-2.5 sm:px-6 sm:py-3 text-xs sm:text-sm font-black tracking-widest uppercase text-white transition-all cursor-pointer shadow-lg flex items-center gap-2 hover:scale-105"
+                  className="clay-btn-gold px-5 py-2.5 sm:px-6 sm:py-3 text-xs sm:text-sm font-black tracking-widest uppercase text-[#1D261E] transition-all cursor-pointer shadow-lg flex items-center gap-2 hover:scale-105"
                 >
                   <span>EXPLORE VENUES</span>
-                  <ArrowRight size={15} className="text-white" />
+                  <ArrowRight size={15} className="text-[#1D261E]" />
                 </button>
                 <button
                   type="button"
@@ -187,18 +209,27 @@ export const Hero: React.FC<HeroProps> = ({ onExploreClick, onOpenInquiry }) => 
             <div className="lg:col-span-6 relative mt-4 lg:mt-0 z-10 flex flex-col items-center">
               <div className="relative w-full max-w-lg lg:max-w-none rounded-[20px] sm:rounded-[24px] overflow-hidden shadow-[0_25px_60px_-15px_rgba(0,0,0,0.7)] border-2 border-white/40 group bg-black/60 backdrop-blur-sm">
                 <div className="relative aspect-video w-full overflow-hidden bg-black">
-                  <video
-                    ref={cardVideoRef}
-                    autoPlay
-                    loop
-                    muted={isCardMuted}
-                    playsInline
-                    preload="auto"
-                    poster="/images/hero-reel-poster.webp"
+                  <img
+                    src="/images/hero-reel-poster.webp"
+                    alt="Sheesh Mahal Resort Patna grand wedding celebration and starlit lawn"
+                    width={1280}
+                    height={720}
+                    fetchPriority="high"
                     className="w-full h-full object-cover object-center"
-                  >
-                    <source src="/videos/hero-reel.mp4" type="video/mp4" />
-                  </video>
+                  />
+                  {loadDeferredVideo && (
+                    <video
+                      ref={cardVideoRef}
+                      loop
+                      muted={isCardMuted}
+                      playsInline
+                      preload="none"
+                      poster="/images/hero-reel-poster.webp"
+                      className="absolute inset-0 w-full h-full object-cover object-center"
+                    >
+                      <source src="/videos/hero-reel.mp4" type="video/mp4" />
+                    </video>
+                  )}
 
                   {/* Subtle vignette gradient overlay */}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-black/30 pointer-events-none" />
@@ -208,7 +239,7 @@ export const Hero: React.FC<HeroProps> = ({ onExploreClick, onOpenInquiry }) => 
                     <button
                       type="button"
                       onClick={toggleCardAudio}
-                      aria-label={isCardMuted ? 'Unmute video audio' : 'Mute video audio'}
+                      aria-label={isCardMuted ? 'AUDIO OFF - unmute hero video' : 'AUDIO ON - mute hero video'}
                       className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider transition-all duration-200 cursor-pointer shadow-xl backdrop-blur-md ${
                         isCardMuted
                           ? 'bg-black/70 text-white hover:bg-black/90 border border-white/30'

@@ -226,11 +226,10 @@ export const ReelShowcase: React.FC<ReelShowcaseProps> = ({ onOpenInquiry }) => 
                   >
                     <video
                       ref={videoRef}
-                      autoPlay
                       loop
                       muted={isMuted}
                       playsInline
-                      preload="metadata"
+                      preload="none"
                       poster="/images/reels_posters/drone-full-view.webp"
                       onPlay={() => setIsPlaying(true)}
                       onPause={() => setIsPlaying(false)}
@@ -252,7 +251,7 @@ export const ReelShowcase: React.FC<ReelShowcaseProps> = ({ onOpenInquiry }) => 
                       <button
                         type="button"
                         onClick={toggleAudio}
-                        aria-label={isMuted ? 'Turn Audio On' : 'Turn Audio Off'}
+                        aria-label={isMuted ? 'AUDIO OFF - unmute drone video' : 'AUDIO ON - mute drone video'}
                         className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider transition-all duration-200 cursor-pointer shadow-xl backdrop-blur-md shrink-0 ${
                           isMuted
                             ? 'bg-black/70 text-white hover:bg-black/90 border border-white/30 hover:border-white'

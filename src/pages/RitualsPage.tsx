@@ -4,11 +4,15 @@ import { RevealUp } from '../components/RevealUp.tsx';
 
 import { LuxuryVisual } from '../components/LuxuryVisual.tsx';
 
+import { PageRoute } from '../components/Navigation.tsx';
+import { InternalLinkBar } from '../components/InternalLinkBar.tsx';
+
 interface RitualsPageProps {
   onOpenInquiry: () => void;
+  onNavigatePage?: (page: PageRoute) => void;
 }
 
-export const RitualsPage: React.FC<RitualsPageProps> = ({ onOpenInquiry }) => {
+export const RitualsPage: React.FC<RitualsPageProps> = ({ onOpenInquiry, onNavigatePage }) => {
   const weddingRituals = [
     {
       number: "01",
@@ -74,6 +78,9 @@ export const RitualsPage: React.FC<RitualsPageProps> = ({ onOpenInquiry }) => {
         <img
           src="/images/heroes/rituals-hero.webp"
           alt="Sheesh Mahal Resort Sacred Wedding Rituals"
+          width={1600}
+          height={600}
+          fetchPriority="high"
           className="w-full h-full object-cover object-center"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#FAF6EE] via-black/35 to-black/20" />
@@ -181,11 +188,21 @@ export const RitualsPage: React.FC<RitualsPageProps> = ({ onOpenInquiry }) => {
           <button
             type="button"
             onClick={onOpenInquiry}
-            className="px-8 py-4 rounded-xl text-xs font-black tracking-widest uppercase clay-btn-gold text-white transition-all cursor-pointer shadow-lg whitespace-nowrap"
+            className="px-8 py-4 rounded-xl text-xs font-black tracking-widest uppercase clay-btn-gold text-[#1D261E] transition-all cursor-pointer shadow-lg whitespace-nowrap"
           >
             CHECK AUSPICIOUS DATES
           </button>
         </div>
+
+        <InternalLinkBar
+          heading="Explore Venues & Packages for Your Ceremonies"
+          links={[
+            { label: 'Wedding Venues', page: 'venues' },
+            { label: 'Wedding Packages', page: 'packages' },
+            { label: 'Shahi Catering', page: 'catering' },
+          ]}
+          onNavigatePage={onNavigatePage}
+        />
       </div>
     </div>
   );

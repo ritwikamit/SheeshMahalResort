@@ -76,7 +76,7 @@ export const MapSection: React.FC<MapSectionProps> = ({ onOpenInquiry }) => {
                 href={RESORT_CONTACT.googleMapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Open live location pointer in Google Maps"
+                aria-label="Open in Google Maps"
                 className="absolute top-[28%] sm:top-[35%] left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 group flex flex-col items-center pointer-events-auto transition-transform hover:scale-110 active:scale-95"
                 title="Click to open live pointer in Google Maps"
               >

@@ -4,12 +4,16 @@ import { LuxuryVisual } from '../components/LuxuryVisual.tsx';
 import { RevealUp } from '../components/RevealUp.tsx';
 import { Users, Building2, CheckCircle2, ArrowRight } from 'lucide-react';
 
+import { PageRoute } from '../components/Navigation.tsx';
+import { InternalLinkBar } from '../components/InternalLinkBar.tsx';
+
 interface VenuesPageProps {
   onSelectSpace: (space: VenueSpace) => void;
   onOpenInquiry: () => void;
+  onNavigatePage?: (page: PageRoute) => void;
 }
 
-export const VenuesPage: React.FC<VenuesPageProps> = ({ onSelectSpace, onOpenInquiry }) => {
+export const VenuesPage: React.FC<VenuesPageProps> = ({ onSelectSpace, onOpenInquiry, onNavigatePage }) => {
   return (
     <div className="pt-[78px] sm:pt-[88px] pb-20 sm:pb-24 bg-[#FAF6EE] text-[#1D261E]">
       
@@ -18,6 +22,9 @@ export const VenuesPage: React.FC<VenuesPageProps> = ({ onSelectSpace, onOpenInq
         <img
           src="/images/heroes/venues-hero.webp"
           alt="Sheesh Mahal Resort Palatial Venues"
+          width={1600}
+          height={600}
+          fetchPriority="high"
           className="w-full h-full object-cover object-center"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#FAF6EE] via-black/35 to-black/20" />
@@ -119,6 +126,18 @@ export const VenuesPage: React.FC<VenuesPageProps> = ({ onSelectSpace, onOpenInq
             </RevealUp>
           ))}
         </div>
+
+        <InternalLinkBar
+          heading="Plan Your Wedding at Sheesh Mahal Resort"
+          links={[
+            { label: 'Wedding Packages', page: 'packages' },
+            { label: 'Shahi Catering', page: 'catering' },
+            { label: 'Photo Gallery', page: 'gallery' },
+            { label: 'Location & Directions', page: 'home', href: '/#map-location' },
+          ]}
+          onNavigatePage={onNavigatePage}
+          onOpenInquiry={onOpenInquiry}
+        />
       </div>
     </div>
   );

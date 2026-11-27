@@ -2,11 +2,15 @@ import React from 'react';
 import { CheckCircle2 } from 'lucide-react';
 import { RevealUp } from '../components/RevealUp.tsx';
 
+import { PageRoute } from '../components/Navigation.tsx';
+import { InternalLinkBar } from '../components/InternalLinkBar.tsx';
+
 interface PackagesPageProps {
   onOpenInquiry: () => void;
+  onNavigatePage?: (page: PageRoute) => void;
 }
 
-export const PackagesPage: React.FC<PackagesPageProps> = ({ onOpenInquiry }) => {
+export const PackagesPage: React.FC<PackagesPageProps> = ({ onOpenInquiry, onNavigatePage }) => {
   const packages = [
     {
       name: "SHAHI UTSAV PACKAGE",
@@ -66,6 +70,9 @@ export const PackagesPage: React.FC<PackagesPageProps> = ({ onOpenInquiry }) => 
         <img
           src="/images/heroes/packages-hero.webp"
           alt="Sheesh Mahal Resort Wedding Packages"
+          width={1600}
+          height={600}
+          fetchPriority="high"
           className="w-full h-full object-cover object-center"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#FAF6EE] via-black/35 to-black/20" />
@@ -167,6 +174,17 @@ export const PackagesPage: React.FC<PackagesPageProps> = ({ onOpenInquiry }) => 
             </RevealUp>
           ))}
         </div>
+
+        <InternalLinkBar
+          heading="Pair Your Package With Our Venues"
+          links={[
+            { label: 'Explore Venues', page: 'venues' },
+            { label: 'Shahi Catering', page: 'catering' },
+            { label: 'Location & Contact', page: 'home', href: '/#map-location' },
+          ]}
+          onNavigatePage={onNavigatePage}
+          onOpenInquiry={onOpenInquiry}
+        />
       </div>
     </div>
   );

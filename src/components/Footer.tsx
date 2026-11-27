@@ -4,9 +4,12 @@ import { RESORT_CONTACT } from '../data/resortData.ts';
 import { SheeshMahalLogo } from './SheeshMahalLogo.tsx';
 import { WhatsAppIcon } from './WhatsAppIcon.tsx';
 
+import { PageRoute } from './Navigation.tsx';
+
 interface FooterProps {
   onOpenInquiry: () => void;
   onNavigateSection: (sectionId: string) => void;
+  onNavigatePage?: (page: PageRoute) => void;
   onOpenTerms: () => void;
   onOpenCookies: () => void;
 }
@@ -14,6 +17,7 @@ interface FooterProps {
 export const Footer: React.FC<FooterProps> = ({
   onOpenInquiry,
   onNavigateSection,
+  onNavigatePage,
   onOpenTerms,
   onOpenCookies
 }) => {
@@ -78,7 +82,7 @@ export const Footer: React.FC<FooterProps> = ({
               <button
                 type="button"
                 onClick={onOpenInquiry}
-                className="px-5 py-2.5 clay-btn-gold text-[11px] font-black tracking-widest uppercase cursor-pointer text-white shadow-md hover:scale-102 transition-transform"
+                className="px-5 py-2.5 clay-btn-gold text-[11px] font-black tracking-widest uppercase cursor-pointer text-[#1D261E] shadow-md hover:scale-102 transition-transform"
               >
                 BOOK WEDDING DATES
               </button>
@@ -88,9 +92,9 @@ export const Footer: React.FC<FooterProps> = ({
           {/* Right 7 columns: Quick wedding links & Icon contact channels */}
           <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8">
             
-            {/* Sub-column 1: Venues */}
+            {/* Sub-column 1: Explore */}
             <div>
-              <h5
+              <h2
                 className="text-[10px] font-black uppercase tracking-[0.25em] text-[#FAF6EE] mb-3 inline-block"
                 style={{
                   textDecoration: 'underline',
@@ -98,60 +102,71 @@ export const Footer: React.FC<FooterProps> = ({
                   textDecorationColor: '#E88A1A'
                 }}
               >
-                WEDDING VENUES
-              </h5>
+                EXPLORE RESORT
+              </h2>
               <ul className="space-y-2 mt-1">
                 <li>
-                  <button
-                    type="button"
-                    onClick={() => onNavigateSection('spaces')}
-                    className="text-xs font-bold uppercase tracking-wider text-[#FAF6EE]/80 hover:text-[#E88A1A] transition-colors cursor-pointer text-left"
+                  <a
+                    href="/venues"
+                    onClick={(e) => {
+                      if (onNavigatePage) {
+                        e.preventDefault();
+                        onNavigatePage('venues');
+                      }
+                    }}
+                    className="text-xs font-bold uppercase tracking-wider text-[#FAF6EE]/85 hover:text-[#E88A1A] transition-colors cursor-pointer inline-block"
                   >
-                    The Sheesh Banquet
-                  </button>
+                    Wedding Venues
+                  </a>
                 </li>
                 <li>
-                  <button
-                    type="button"
-                    onClick={() => onNavigateSection('spaces')}
-                    className="text-xs font-bold uppercase tracking-wider text-[#FAF6EE]/80 hover:text-[#E88A1A] transition-colors cursor-pointer text-left"
+                  <a
+                    href="/packages"
+                    onClick={(e) => {
+                      if (onNavigatePage) {
+                        e.preventDefault();
+                        onNavigatePage('packages');
+                      }
+                    }}
+                    className="text-xs font-bold uppercase tracking-wider text-[#FAF6EE]/85 hover:text-[#E88A1A] transition-colors cursor-pointer inline-block"
                   >
-                    Shahi Utsav Lawn
-                  </button>
+                    Wedding Packages
+                  </a>
                 </li>
                 <li>
-                  <button
-                    type="button"
-                    onClick={() => onNavigateSection('spaces')}
-                    className="text-xs font-bold uppercase tracking-wider text-[#FAF6EE]/80 hover:text-[#E88A1A] transition-colors cursor-pointer text-left"
+                  <a
+                    href="/catering"
+                    onClick={(e) => {
+                      if (onNavigatePage) {
+                        e.preventDefault();
+                        onNavigatePage('catering');
+                      }
+                    }}
+                    className="text-xs font-bold uppercase tracking-wider text-[#FAF6EE]/85 hover:text-[#E88A1A] transition-colors cursor-pointer inline-block"
                   >
-                    Vedic Mandap Pavilion
-                  </button>
+                    Shahi Catering
+                  </a>
                 </li>
                 <li>
-                  <button
-                    type="button"
-                    onClick={() => onNavigateSection('spaces')}
-                    className="text-xs font-bold uppercase tracking-wider text-[#FAF6EE]/80 hover:text-[#E88A1A] transition-colors cursor-pointer text-left"
+                  <a
+                    href="/gallery"
+                    onClick={(e) => {
+                      if (onNavigatePage) {
+                        e.preventDefault();
+                        onNavigatePage('gallery');
+                      }
+                    }}
+                    className="text-xs font-bold uppercase tracking-wider text-[#FAF6EE]/85 hover:text-[#E88A1A] transition-colors cursor-pointer inline-block"
                   >
-                    Courtyard & Poolside
-                  </button>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => onNavigateSection('amenities')}
-                    className="text-xs font-bold uppercase tracking-wider text-[#FAF6EE]/80 hover:text-[#E88A1A] transition-colors cursor-pointer text-left"
-                  >
-                    Shahi Wedding Catering
-                  </button>
+                    Photo Gallery
+                  </a>
                 </li>
               </ul>
             </div>
 
-            {/* Sub-column 2: Rituals & Timings */}
+            {/* Sub-column 2: Ceremonies & Help */}
             <div>
-              <h5
+              <h2
                 className="text-[10px] font-black uppercase tracking-[0.25em] text-[#FAF6EE] mb-3 inline-block"
                 style={{
                   textDecoration: 'underline',
@@ -159,43 +174,58 @@ export const Footer: React.FC<FooterProps> = ({
                   textDecorationColor: '#E88A1A'
                 }}
               >
-                CEREMONIES
-              </h5>
+                CEREMONIES &amp; HELP
+              </h2>
               <ul className="space-y-2 mt-1">
                 <li>
-                  <button
-                    type="button"
-                    onClick={() => onNavigateSection('rituals')}
-                    className="text-xs font-bold uppercase tracking-wider text-[#FAF6EE]/80 hover:text-[#E88A1A] transition-colors cursor-pointer text-left"
+                  <a
+                    href="/rituals"
+                    onClick={(e) => {
+                      if (onNavigatePage) {
+                        e.preventDefault();
+                        onNavigatePage('rituals');
+                      }
+                    }}
+                    className="text-xs font-bold uppercase tracking-wider text-[#FAF6EE]/85 hover:text-[#E88A1A] transition-colors cursor-pointer inline-block"
                   >
-                    Haldi & Mehndi
-                  </button>
+                    Wedding Rituals
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/faqs"
+                    onClick={(e) => {
+                      if (onNavigatePage) {
+                        e.preventDefault();
+                        onNavigatePage('faqs');
+                      }
+                    }}
+                    className="text-xs font-bold uppercase tracking-wider text-[#FAF6EE]/85 hover:text-[#E88A1A] transition-colors cursor-pointer inline-block"
+                  >
+                    Wedding FAQs
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/feedback"
+                    onClick={(e) => {
+                      if (onNavigatePage) {
+                        e.preventDefault();
+                        onNavigatePage('feedback');
+                      }
+                    }}
+                    className="text-xs font-bold uppercase tracking-wider text-[#FAF6EE]/85 hover:text-[#E88A1A] transition-colors cursor-pointer inline-block"
+                  >
+                    Guest Feedback
+                  </a>
                 </li>
                 <li>
                   <button
                     type="button"
-                    onClick={() => onNavigateSection('rituals')}
-                    className="text-xs font-bold uppercase tracking-wider text-[#FAF6EE]/80 hover:text-[#E88A1A] transition-colors cursor-pointer text-left"
+                    onClick={() => onNavigateSection('map-location')}
+                    className="text-xs font-bold uppercase tracking-wider text-[#FAF6EE]/85 hover:text-[#E88A1A] transition-colors cursor-pointer text-left"
                   >
-                    Baraat & Varmala
-                  </button>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => onNavigateSection('rituals')}
-                    className="text-xs font-bold uppercase tracking-wider text-[#FAF6EE]/80 hover:text-[#E88A1A] transition-colors cursor-pointer text-left"
-                  >
-                    Saat Phere & Havan
-                  </button>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => onNavigateSection('rituals')}
-                    className="text-xs font-bold uppercase tracking-wider text-[#FAF6EE]/80 hover:text-[#E88A1A] transition-colors cursor-pointer text-left"
-                  >
-                    Shahi Reception Dawat
+                    Location &amp; Map
                   </button>
                 </li>
                 <li>
@@ -209,7 +239,7 @@ export const Footer: React.FC<FooterProps> = ({
 
             {/* Sub-column 3: Social & Concierge Channels */}
             <div>
-              <h5
+              <h2
                 className="text-[10px] font-black uppercase tracking-[0.25em] text-[#FAF6EE] mb-3 inline-block"
                 style={{
                   textDecoration: 'underline',
@@ -218,7 +248,7 @@ export const Footer: React.FC<FooterProps> = ({
                 }}
               >
                 CONNECT WITH US
-              </h5>
+              </h2>
               <p className="text-[11px] text-[#FAF6EE]/80 mb-3 font-normal">
                 Royal wedding concierge 24/7:
               </p>
@@ -314,6 +344,8 @@ export const Footer: React.FC<FooterProps> = ({
               <img
                 src="/images/ac-custom-labs.png"
                 alt="ACCustomLabs"
+                width={96}
+                height={20}
                 className="h-4 sm:h-5 w-auto object-contain inline-block align-middle opacity-90 group-hover/lab:opacity-100"
               />
             </a>
@@ -321,21 +353,27 @@ export const Footer: React.FC<FooterProps> = ({
 
           {/* Terms & Conditions and Cookies Policy */}
           <div className="flex items-center justify-center md:justify-end gap-4">
-            <button
-              type="button"
-              onClick={onOpenTerms}
-              className="text-[10px] font-bold uppercase tracking-wider text-[#FAF6EE]/70 hover:text-[#E88A1A] transition-colors cursor-pointer hover:underline"
+            <a
+              href="/terms"
+              onClick={(e) => {
+                e.preventDefault();
+                onOpenTerms();
+              }}
+              className="text-[10px] font-bold uppercase tracking-wider text-[#FAF6EE]/80 hover:text-[#E88A1A] transition-colors cursor-pointer hover:underline"
             >
-              Terms & Conditions
-            </button>
+              Terms &amp; Conditions
+            </a>
             <span className="text-xs text-[#FAF6EE]/30" aria-hidden="true">•</span>
-            <button
-              type="button"
-              onClick={onOpenCookies}
-              className="text-[10px] font-bold uppercase tracking-wider text-[#FAF6EE]/70 hover:text-[#E88A1A] transition-colors cursor-pointer hover:underline"
+            <a
+              href="/cookies"
+              onClick={(e) => {
+                e.preventDefault();
+                onOpenCookies();
+              }}
+              className="text-[10px] font-bold uppercase tracking-wider text-[#FAF6EE]/80 hover:text-[#E88A1A] transition-colors cursor-pointer hover:underline"
             >
               Cookies Policy
-            </button>
+            </a>
           </div>
         </div>
 

@@ -7,8 +7,11 @@ import { WhatsAppIcon } from './WhatsAppIcon.tsx';
 
 import { LuxuryVisual } from './LuxuryVisual.tsx';
 
+import { PageRoute } from './Navigation.tsx';
+
 interface PhilosophySectionProps {
   onOpenInquiry: () => void;
+  onNavigatePage?: (page: PageRoute) => void;
 }
 
 export const PhilosophySection: React.FC<PhilosophySectionProps> = ({ onOpenInquiry }) => {

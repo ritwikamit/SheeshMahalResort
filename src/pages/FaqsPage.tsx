@@ -2,37 +2,53 @@ import React, { useState } from 'react';
 import { ChevronDown, HelpCircle, Phone, MessageCircle } from 'lucide-react';
 import { RESORT_CONTACT } from '../data/resortData.ts';
 
+import { PageRoute } from '../components/Navigation.tsx';
+import { InternalLinkBar } from '../components/InternalLinkBar.tsx';
+
 interface FaqsPageProps {
   onOpenInquiry: () => void;
+  onNavigatePage?: (page: PageRoute) => void;
 }
 
-export const FaqsPage: React.FC<FaqsPageProps> = ({ onOpenInquiry }) => {
+export const FaqsPage: React.FC<FaqsPageProps> = ({ onOpenInquiry, onNavigatePage }) => {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   const faqs = [
     {
-      q: "Where is Sheesh Mahal Resort located in Patna?",
-      a: "Sheesh Mahal Resort is situated opposite the main gate of St. Xavier's College, near Bharat Petrol Pump, Mica Colony, Yadav Colony, Ashiana–Digha Road, Patna, Bihar 800011. Note: We are on the Ashiana-Digha corridor directly opposite St. Xavier's College gate (not the Bailey Road Danapur location)."
+      q: "Where is Sheesh Mahal Resorts located?",
+      a: "Sheesh Mahal Resort is located opposite the main gate of St. Xavier's College, near Bharat Petrol Pump, Mica Colony, Yadav Colony, Ashiana–Digha Road, Digha, Patna, Bihar 800011."
     },
     {
-      q: "What is the total guest capacity for weddings?",
-      a: "Our spaces accommodate intimate gatherings of 200 guests up to grand mega-weddings of 2,000+ guests. The indoor Sheesh Banquet ballroom accommodates 500 to 1,200 guests, while the Shahi Utsav open-air lawn hosts 800 to 2,000+ guests."
+      q: "What types of events can be hosted?",
+      a: "We host weddings, receptions, engagement ceremonies, Haldi, Mehndi, Sangeet nights, Vedic Saat Phere, Nikah & Walima, Anand Karaj, and family celebrations."
     },
     {
-      q: "How does in-house catering work?",
-      a: "We provide comprehensive in-house royal wedding catering led by master chefs specializing in Awadhi, Mughlai, and authentic Bihari royal heritage cuisine. We operate completely separated pure vegetarian kitchens as well as gourmet non-vegetarian preparation lines. Pre-wedding menu tasting sessions are included."
+      q: "What wedding venues are available?",
+      a: "Our property offers the air-conditioned Grand Sheesh Ballroom (14,000 sq. ft.), Shahi Utsav Lawn (22,000 sq. ft.), Consecrated Vedic Mandap Pavilion (4,500 sq. ft.), and Poolside Courtyard (5,000 sq. ft.)."
     },
     {
-      q: "Is 100% power backup provided for high-load wedding setups?",
-      a: "Yes. We maintain heavy-duty industrial diesel generators that guarantee 100% uninterrupted power for centralized air-conditioning, DJ rigs, cold-pyro stages, and ambient wedding canopies with zero interruption."
+      q: "What are the venue capacities?",
+      a: "Our spaces accommodate intimate gatherings of 200 guests up to grand weddings of 2,000+ guests. The Grand Sheesh Ballroom hosts 800 to 1,500 guests, while the Shahi Utsav Lawn hosts up to 2,000+ guests."
     },
     {
-      q: "What are the parking arrangements for wedding guests and Baraats?",
-      a: "We have dedicated on-site secure parking capable of handling wedding fleets. Professional valet attendants are stationed at the grand entrance to receive and park guest vehicles safely."
+      q: "What catering services are offered?",
+      a: "We provide in-house royal wedding catering featuring Awadhi, Mughlai, and Bihari cuisine, live street chaat and dessert counters, with completely separated pure-vegetarian and non-vegetarian kitchens."
     },
     {
-      q: "Can we visit the venue for an in-person walkthrough?",
-      a: "Yes, Sheesh Mahal Resort is open 24 hours daily. Our wedding managers are always on-site to walk you through the ballrooms, lawn dimensions, mandap pavilion, and bridal suites."
+      q: "What packages are available?",
+      a: "We offer three customizable tiers: Shahi Utsav Package (300–500 guests), Imperial Palace Package (600–1,200 guests), and Royal Residency Retreat (3-day buyout for up to 2,000+ guests)."
+    },
+    {
+      q: "What facilities are included?",
+      a: "Facilities include 100% heavy-duty industrial generator power backup, centralized air-conditioning in the ballroom, air-conditioned bridal suites, hydraulic Varmala stage, and dedicated valet parking for 100+ cars."
+    },
+    {
+      q: "What wedding rituals or celebrations can be organised?",
+      a: "We organise Haldi, Mehndi, Sangeet, Grand Baraat processions, Varmala stage reveals, Vedic Saat Phere with holy havan, Muslim Nikah, Sikh Anand Karaj, Christian vows, and Jain weddings."
+    },
+    {
+      q: "How can customers enquire about bookings?",
+      a: "Sheesh Mahal Resort is open 24 hours daily for consultations and venue walkthroughs. You can call or WhatsApp +91 73608 00001 or submit a date enquiry directly on our website."
     }
   ];
 
@@ -44,6 +60,9 @@ export const FaqsPage: React.FC<FaqsPageProps> = ({ onOpenInquiry }) => {
         <img
           src="/images/heroes/faqs-hero.webp"
           alt="Sheesh Mahal Resort FAQs & Planning"
+          width={1600}
+          height={600}
+          fetchPriority="high"
           className="w-full h-full object-cover object-center"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#FAF6EE] via-black/35 to-black/20" />
@@ -98,18 +117,28 @@ export const FaqsPage: React.FC<FaqsPageProps> = ({ onOpenInquiry }) => {
                     <ChevronDown size={18} />
                   </div>
                 </button>
-                {isOpen && (
-                  <div className="px-6 pb-6 pt-2 border-t border-[#26532B]/15 text-sm text-[#1D261E]/80 leading-relaxed font-normal">
-                    {faq.a}
-                  </div>
-                )}
+                <div className={`${isOpen ? 'block' : 'hidden'} px-6 pb-6 pt-2 border-t border-[#26532B]/15 text-sm text-[#1D261E]/80 leading-relaxed font-normal`}>
+                  {faq.a}
+                </div>
               </div>
             );
           })}
         </div>
 
+        <InternalLinkBar
+          heading="Explore Relevant Wedding Pages"
+          links={[
+            { label: 'Wedding Venues', page: 'venues' },
+            { label: 'Shahi Catering', page: 'catering' },
+            { label: 'Wedding Packages', page: 'packages' },
+            { label: 'Wedding Rituals', page: 'rituals' },
+          ]}
+          onNavigatePage={onNavigatePage}
+          onOpenInquiry={onOpenInquiry}
+        />
+
         {/* Contact Banner */}
-        <div className="p-8 sm:p-10 bg-[#26532B] rounded-[24px] border border-white/20 text-center text-white">
+        <div className="mt-10 p-8 sm:p-10 bg-[#26532B] rounded-[24px] border border-white/20 text-center text-white">
           <h3 className="text-2xl font-black uppercase text-white mb-2">
             HAVE SPECIFIC CUSTOM QUESTIONS?
           </h3>

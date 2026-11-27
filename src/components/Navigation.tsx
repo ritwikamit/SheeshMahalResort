@@ -113,22 +113,26 @@ export const Navigation: React.FC<NavigationProps> = ({
       </div>
 
       {/* Redesigned Desktop Menu: Floating Tactile Clay Pill Island */}
-      <nav className="hidden lg:flex items-center clay-pill px-2.5 py-1.5 bg-[#FAF6EE]/90 border border-white/90 shadow-[6px_8px_18px_rgba(29,38,30,0.05),-4px_-4px_12px_rgba(255,255,255,0.95)] gap-1">
+      <nav aria-label="Primary Navigation" className="hidden lg:flex items-center clay-pill px-2.5 py-1.5 bg-[#FAF6EE]/90 border border-white/90 shadow-[6px_8px_18px_rgba(29,38,30,0.05),-4px_-4px_12px_rgba(255,255,255,0.95)] gap-1">
         {mainNavItems.map((item) => {
           const active = isLinkActive(item.page);
+          const href = item.page === 'home' ? '/' : `/${item.page}`;
           return (
-            <button
+            <a
               key={item.page}
-              type="button"
-              onClick={() => handleNavClick(item.page)}
+              href={href}
+              onClick={(e) => {
+                e.preventDefault();
+                handleNavClick(item.page);
+              }}
               className={`relative px-4 py-2 text-[11px] font-black uppercase tracking-[0.16em] transition-all duration-250 cursor-pointer flex items-center gap-1.5 rounded-full ${
                 active
-                  ? 'bg-[#E88A1A] text-white shadow-[0_4px_14px_rgba(232,138,26,0.35),inset_1px_1px_2px_rgba(255,255,255,0.4)] scale-[1.02]'
-                  : 'text-[#1D261E]/75 hover:text-[#1D261E] hover:bg-white/80'
+                  ? 'bg-[#E88A1A] text-[#1D261E] shadow-[0_4px_14px_rgba(232,138,26,0.35),inset_1px_1px_2px_rgba(255,255,255,0.4)] scale-[1.02]'
+                  : 'text-[#1D261E]/85 hover:text-[#1D261E] hover:bg-white/80'
               }`}
             >
               <span>{item.label}</span>
-            </button>
+            </a>
           );
         })}
 
@@ -136,11 +140,13 @@ export const Navigation: React.FC<NavigationProps> = ({
         <div className="relative" ref={moreRef}>
           <button
             type="button"
+            aria-expanded={moreMenuOpen}
+            aria-haspopup="menu"
             onClick={() => setMoreMenuOpen(!moreMenuOpen)}
             className={`px-4 py-2 text-[11px] font-black uppercase tracking-[0.16em] transition-all duration-200 cursor-pointer flex items-center gap-1.5 rounded-full ${
               ['rituals', 'packages', 'faqs', 'terms', 'cookies', 'feedback'].includes(currentPage)
                 ? 'bg-[#26532B] text-white shadow-sm'
-                : 'text-[#1D261E]/75 hover:text-[#1D261E] hover:bg-white/80'
+                : 'text-[#1D261E]/85 hover:text-[#1D261E] hover:bg-white/80'
             }`}
           >
             <span>MORE</span>
@@ -154,21 +160,24 @@ export const Navigation: React.FC<NavigationProps> = ({
                 {moreDropdownItems.map((item) => {
                   const active = isLinkActive(item.page);
                   return (
-                    <button
+                    <a
                       key={item.page}
-                      type="button"
-                      onClick={() => handleNavClick(item.page)}
+                      href={`/${item.page}`}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        handleNavClick(item.page);
+                      }}
                       className={`w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider transition-colors cursor-pointer flex items-center justify-between ${
                         active
-                          ? 'bg-[#E88A1A] text-white shadow-xs'
-                          : 'text-[#1D261E] hover:text-[#E88A1A] hover:bg-[#FAF6EE]'
+                          ? 'bg-[#E88A1A] text-[#1D261E] shadow-xs'
+                          : 'text-[#1D261E] hover:text-[#9A4D00] hover:bg-[#FAF6EE]'
                       }`}
                     >
                       <span>{item.label}</span>
-                      <span className={`text-[9px] font-bold ${active ? 'text-white/80' : 'text-[#26532B]/70'}`}>
+                      <span className={`text-[9px] font-bold ${active ? 'text-[#1D261E]/80' : 'text-[#26532B]'}`}>
                         {item.tag}
                       </span>
-                    </button>
+                    </a>
                   );
                 })}
               </div>

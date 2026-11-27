@@ -3,11 +3,15 @@ import { Utensils, CheckCircle2, Flame, Award, ChefHat } from 'lucide-react';
 import { LuxuryVisual } from '../components/LuxuryVisual.tsx';
 import { RevealUp } from '../components/RevealUp.tsx';
 
+import { PageRoute } from '../components/Navigation.tsx';
+import { InternalLinkBar } from '../components/InternalLinkBar.tsx';
+
 interface CateringPageProps {
   onOpenInquiry: () => void;
+  onNavigatePage?: (page: PageRoute) => void;
 }
 
-export const CateringPage: React.FC<CateringPageProps> = ({ onOpenInquiry }) => {
+export const CateringPage: React.FC<CateringPageProps> = ({ onOpenInquiry, onNavigatePage }) => {
   const culinaryHighlights = [
     {
       title: "Royal Awadhi & Mughlai Dum Pukht",
@@ -39,6 +43,9 @@ export const CateringPage: React.FC<CateringPageProps> = ({ onOpenInquiry }) => 
         <img
           src="/images/heroes/catering-hero.webp"
           alt="Sheesh Mahal Resort Royal Banqueting & Catering"
+          width={1600}
+          height={600}
+          fetchPriority="high"
           className="w-full h-full object-cover object-center"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#FAF6EE] via-black/35 to-black/20" />
@@ -153,6 +160,17 @@ export const CateringPage: React.FC<CateringPageProps> = ({ onOpenInquiry }) => 
             </RevealUp>
           ))}
         </div>
+
+        <InternalLinkBar
+          heading="Complete Your Wedding Feast Planning"
+          links={[
+            { label: 'Wedding Packages', page: 'packages' },
+            { label: 'Explore Venues', page: 'venues' },
+            { label: 'Location & Contact', page: 'home', href: '/#map-location' },
+          ]}
+          onNavigatePage={onNavigatePage}
+          onOpenInquiry={onOpenInquiry}
+        />
       </div>
     </div>
   );

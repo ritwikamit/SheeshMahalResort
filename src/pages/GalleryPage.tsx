@@ -4,8 +4,12 @@ import { LuxuryVisual } from '../components/LuxuryVisual.tsx';
 import { RevealUp } from '../components/RevealUp.tsx';
 import { ALL_GALLERY_PHOTOS } from '../data/galleryData.ts';
 
+import { PageRoute } from '../components/Navigation.tsx';
+import { InternalLinkBar } from '../components/InternalLinkBar.tsx';
+
 interface GalleryPageProps {
   onOpenInquiry: () => void;
+  onNavigatePage?: (page: PageRoute) => void;
 }
 
 interface GalleryVideoItem {
@@ -225,7 +229,7 @@ const GalleryVideoCard: React.FC<{ item: GalleryVideoItem }> = ({ item }) => {
   );
 };
 
-export const GalleryPage: React.FC<GalleryPageProps> = ({ onOpenInquiry }) => {
+export const GalleryPage: React.FC<GalleryPageProps> = ({ onOpenInquiry, onNavigatePage }) => {
   const [filter, setFilter] = useState('ALL');
   const [activeLightboxIndex, setActiveLightboxIndex] = useState<number | null>(null);
 
@@ -417,6 +421,16 @@ export const GalleryPage: React.FC<GalleryPageProps> = ({ onOpenInquiry }) => {
           </div>
         </div>
 
+        <InternalLinkBar
+          heading="Explore Venues & Book Your Celebration"
+          links={[
+            { label: 'Explore Venues', page: 'venues' },
+            { label: 'Wedding Packages', page: 'packages' },
+            { label: 'Wedding Rituals', page: 'rituals' },
+          ]}
+          onNavigatePage={onNavigatePage}
+          onOpenInquiry={onOpenInquiry}
+        />
       </div>
 
       {/* Lightbox Modal */}

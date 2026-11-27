@@ -88,6 +88,8 @@ export const LuxuryVisual: React.FC<LuxuryVisualProps> = ({
             ref={imgRef}
             src={src}
             alt={alt}
+            width={aspectRatioClass.includes('16/') || aspectRatioClass.includes('video') ? 1200 : 600}
+            height={aspectRatioClass.includes('16/') || aspectRatioClass.includes('video') ? 750 : 800}
             loading={priority ? 'eager' : 'lazy'}
             decoding="async"
             onLoad={() => setIsLoaded(true)}

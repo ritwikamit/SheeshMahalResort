@@ -8,11 +8,15 @@ interface FAQItem {
   category: string;
 }
 
+import { PageRoute } from './Navigation.tsx';
+import { InternalLinkBar } from './InternalLinkBar.tsx';
+
 interface FAQSectionProps {
   onOpenInquiry?: () => void;
+  onNavigatePage?: (page: PageRoute) => void;
 }
 
-export const FAQSection: React.FC<FAQSectionProps> = ({ onOpenInquiry }) => {
+export const FAQSection: React.FC<FAQSectionProps> = ({ onOpenInquiry, onNavigatePage }) => {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   const faqs: FAQItem[] = [
@@ -173,9 +177,9 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ onOpenInquiry }) => {
                   Reserve Your Auspicious Dates
                 </span>
               </div>
-              <h4 className="text-xl sm:text-2xl font-black uppercase tracking-tight">
+              <h3 className="text-xl sm:text-2xl font-black uppercase tracking-tight">
                 Plan Your Royal Marriage at Bespoke Starting Tiers
-              </h4>
+              </h3>
               <p className="text-xs sm:text-sm text-[#FAF6EE]/80 mt-1 max-w-xl font-normal">
                 Check auspicious date availability with our dedicated 24/7 wedding concierge. Instant estimates with zero obligation.
               </p>
@@ -184,12 +188,27 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ onOpenInquiry }) => {
             <button
               type="button"
               onClick={onOpenInquiry}
-              className="clay-btn-gold px-7 py-3.5 text-xs font-black tracking-widest uppercase text-white shrink-0 cursor-pointer shadow-lg hover:scale-105 transition-transform"
+              className="clay-btn-gold px-7 py-3.5 text-xs font-black tracking-widest uppercase text-[#1D261E] shrink-0 cursor-pointer shadow-lg hover:scale-105 transition-transform"
             >
               CHECK DATE AVAILABILITY
             </button>
           </div>
         )}
+
+        <InternalLinkBar
+          heading="Explore Sheesh Mahal Resort"
+          links={[
+            { label: 'Venues', page: 'venues' },
+            { label: 'Packages', page: 'packages' },
+            { label: 'Catering', page: 'catering' },
+            { label: 'Rituals', page: 'rituals' },
+            { label: 'Gallery', page: 'gallery' },
+            { label: 'FAQs', page: 'faqs' },
+            { label: 'Feedback', page: 'feedback' },
+            { label: 'Location', page: 'home', href: '/#map-location' },
+          ]}
+          onNavigatePage={onNavigatePage}
+        />
       </div>
     </section>
   );

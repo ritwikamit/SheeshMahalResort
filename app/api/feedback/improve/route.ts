@@ -4,8 +4,9 @@
 import handler, { generateProceduralReview } from '../../../api/feedback/improve.ts';
 
 export async function POST(req: Request) {
+  let body: any = {};
   try {
-    const body = await req.json();
+    body = await req.json();
 
     const mockReq = {
       method: 'POST',

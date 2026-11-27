@@ -75,7 +75,7 @@ const ReelCard: React.FC<{ reel: ReelItem }> = ({ reel }) => {
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(true);
 
-  // Play video only when it scrolls into view; pause when scrolled away
+  // Pause when scrolled away; load video only when user taps Play to avoid choking bandwidth
   useEffect(() => {
     const card = cardRef.current;
     const video = videoRef.current;
@@ -84,19 +84,13 @@ const ReelCard: React.FC<{ reel: ReelItem }> = ({ reel }) => {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            video.playsInline = true;
-            video
-              .play()
-              .then(() => setIsPlaying(true))
-              .catch(() => {});
-          } else {
+          if (!entry.isIntersecting && !video.paused) {
             video.pause();
             setIsPlaying(false);
           }
         });
       },
-      { threshold: 0.3 }
+      { threshold: 0.1 }
     );
 
     observer.observe(card);
@@ -169,7 +163,7 @@ const ReelCard: React.FC<{ reel: ReelItem }> = ({ reel }) => {
           loop
           muted={isMuted}
           playsInline
-          preload="metadata"
+          preload="none"
           onPlay={() => setIsPlaying(true)}
           onPause={() => setIsPlaying(false)}
           className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.02]"

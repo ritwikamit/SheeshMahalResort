@@ -92,7 +92,7 @@ const GalleryVideoCard: React.FC<{ item: GalleryVideoItem }> = ({ item }) => {
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(true);
 
-  // Play video only when it scrolls into view; pause when scrolled away
+  // Pause when scrolled away; load video only when user taps Play to keep gallery fast
   useEffect(() => {
     const card = cardRef.current;
     const video = videoRef.current;
@@ -101,19 +101,13 @@ const GalleryVideoCard: React.FC<{ item: GalleryVideoItem }> = ({ item }) => {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            video.playsInline = true;
-            video
-              .play()
-              .then(() => setIsPlaying(true))
-              .catch(() => {});
-          } else {
+          if (!entry.isIntersecting && !video.paused) {
             video.pause();
             setIsPlaying(false);
           }
         });
       },
-      { threshold: 0.3 }
+      { threshold: 0.1 }
     );
 
     observer.observe(card);
@@ -181,7 +175,7 @@ const GalleryVideoCard: React.FC<{ item: GalleryVideoItem }> = ({ item }) => {
           loop
           muted={isMuted}
           playsInline
-          preload="metadata"
+          preload="none"
           onPlay={() => setIsPlaying(true)}
           onPause={() => setIsPlaying(false)}
           className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.02]"
@@ -241,6 +235,7 @@ const GalleryVideoCard: React.FC<{ item: GalleryVideoItem }> = ({ item }) => {
 
 export const GalleryPage: React.FC<GalleryPageProps> = ({ onOpenInquiry, onNavigatePage }) => {
   const [filter, setFilter] = useState('ALL');
+  const [visibleCount, setVisibleCount] = useState(12);
   const [activeLightboxIndex, setActiveLightboxIndex] = useState<number | null>(null);
 
   const galleryItems = ALL_GALLERY_PHOTOS;
@@ -250,6 +245,8 @@ export const GalleryPage: React.FC<GalleryPageProps> = ({ onOpenInquiry, onNavig
     if (filter === 'ALL') return true;
     return item.category === filter;
   });
+
+  const visibleItems = filteredItems.slice(0, visibleCount);
 
   const openLightbox = (index: number) => {
     setActiveLightboxIndex(index);
@@ -328,7 +325,10 @@ export const GalleryPage: React.FC<GalleryPageProps> = ({ onOpenInquiry, onNavig
               <button
                 key={cat}
                 type="button"
-                onClick={() => setFilter(cat)}
+                onClick={() => {
+                  setFilter(cat);
+                  setVisibleCount(12);
+                }}
                 className={`px-3 sm:px-4 py-1.5 sm:py-2 text-[10px] font-black uppercase tracking-wider rounded-lg transition-all cursor-pointer ${
                   filter === cat
                     ? 'bg-[#1D261E] text-[#E88A1A] shadow-sm'
@@ -341,9 +341,9 @@ export const GalleryPage: React.FC<GalleryPageProps> = ({ onOpenInquiry, onNavig
           </div>
         </div>
 
-        {/* Gallery Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-8 mb-16 sm:mb-20">
-          {filteredItems.map((item, idx) => (
+        {/* Gallery Grid (12 items per page for fast mobile load) */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-8 mb-10">
+          {visibleItems.map((item, idx) => (
             <RevealUp key={item.id} delay={(idx % 4) * 35}>
               <div
                 onClick={() => openLightbox(idx)}
@@ -396,6 +396,18 @@ export const GalleryPage: React.FC<GalleryPageProps> = ({ onOpenInquiry, onNavig
             </RevealUp>
           ))}
         </div>
+
+        {visibleCount < filteredItems.length && (
+          <div className="text-center mb-16">
+            <button
+              type="button"
+              onClick={() => setVisibleCount((prev) => prev + 12)}
+              className="clay-btn-gold px-7 py-3 text-xs font-black uppercase tracking-widest text-[#1D261E] cursor-pointer shadow-md hover:scale-105 transition-transform"
+            >
+              LOAD MORE PHOTOS ({filteredItems.length - visibleCount} REMAINING)
+            </button>
+          </div>
+        )}
 
         {/* Video Reel Archive in Gallery Page */}
         <div className="pt-8 sm:pt-12 border-t border-[#26532B]/20 mb-16 sm:mb-20">

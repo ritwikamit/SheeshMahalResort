@@ -40,9 +40,9 @@ const REELS_DATA: ReelItem[] = [
     type: 'landscape',
     title: 'Grand Ballroom & Gala Banqueting',
     oneLineDetail: 'Air-conditioned royal banquet hall with live culinary feast',
-    videoSrc: '/videos/reels/Df5R8otz45O.mp4',
-    posterSrc: '/images/reels_posters/Df5R8otz45O.webp',
-    instagramUrl: 'https://www.instagram.com/reel/Df5R8otz45O/',
+    videoSrc: '/videos/reels/DgMq5EPToFe.mp4',
+    posterSrc: '/images/reels_posters/DgMq5EPToFe.webp',
+    instagramUrl: 'https://www.instagram.com/reel/DgMq5EPToFe/',
     aspectClass: 'aspect-video'
   },
   // 2 Vertical Portrait Reels (Optimized for PC & Mobile)

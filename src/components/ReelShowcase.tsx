@@ -230,12 +230,12 @@ export const ReelShowcase: React.FC<ReelShowcaseProps> = ({ onOpenInquiry }) => 
                       muted={isMuted}
                       playsInline
                       preload="none"
-                      poster="/images/reels_posters/DgMq5EPToFe.webp"
+                      poster="/images/reels_posters/DfPAQXwSxWw.webp"
                       onPlay={() => setIsPlaying(true)}
                       onPause={() => setIsPlaying(false)}
                       className="w-full h-full object-cover object-center"
                     >
-                      <source src="/videos/reels/DgMq5EPToFe.mp4" type="video/mp4" />
+                      <source src="/videos/reels/DfPAQXwSxWw.mp4" type="video/mp4" />
                     </video>
 
                     {/* Gradient overlays */}

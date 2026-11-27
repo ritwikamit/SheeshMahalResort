@@ -92,15 +92,15 @@ export const Hero: React.FC<HeroProps> = ({ onExploreClick, onOpenInquiry }) => 
         id="top"
         className="relative min-h-[100dvh] lg:min-h-[100dvh] w-full pt-[84px] sm:pt-[92px] pb-8 bg-transparent text-white flex flex-col justify-center overflow-hidden border-b border-[#26532B]/20"
       >
-        {/* Background Full-Bleed Poster + Deferred Instagram Reel Video */}
-        <div className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none z-0">
+        {/* Background Full-Bleed Poster + Deferred Instagram Reel Video (starts below fixed header, top-aligned) */}
+        <div className="absolute top-[78px] sm:top-[84px] inset-x-0 bottom-0 overflow-hidden pointer-events-none z-0">
           <img
             src="/images/reels_posters/DgMrZjGzn_o.webp"
             alt="Sheesh Mahal Resort Patna wedding venue showcase"
             width={1920}
             height={1080}
             fetchPriority="high"
-            className="w-full h-full object-cover object-center"
+            className="w-full h-full object-cover object-top"
           />
           {loadDeferredVideo && (
             <video
@@ -110,7 +110,7 @@ export const Hero: React.FC<HeroProps> = ({ onExploreClick, onOpenInquiry }) => 
               playsInline
               preload="none"
               poster="/images/reels_posters/DgMrZjGzn_o.webp"
-              className="absolute inset-0 w-full h-full object-cover object-center"
+              className="absolute inset-0 w-full h-full object-cover object-top"
             >
               <source src="/videos/reels/DgMrZjGzn_o.mp4" type="video/mp4" />
             </video>
